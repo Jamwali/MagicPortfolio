@@ -2,226 +2,109 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark-only "instrument panel" palette. Shadcn tokens kept for the blog/MDX pages. */
 @layer base {
-    :root {
-      --background: 0 0% 100%;
-      --foreground: 210 11.1% 3.53%;
+  :root {
+    --ink: 240 5% 4%;
+    --bone: 40 22% 89%;
+    --hot: 16 100% 56%;
 
-      --card: 0 0% 100%;
-      --card-foreground: 210 11.1% 3.53%;
-
-      --popover: 0 0% 100%;
-      --popover-foreground: 210 11.1% 3.53%;
-
-      --primary: 0 0% 9%;
-      --primary-foreground: 0 0% 98%;
-
-      --secondary: 0 0% 96.1%;
-      --secondary-foreground: 0 0% 9%;
-
-      --muted: 0 0% 96.1%;
-      --muted-foreground: 0 0% 45.1%;
-
-      --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-
-      --destructive: 0 84.2% 60.2%;
-      --destructive-foreground: 0 0% 98%;
-
-      --border: 0 0% 89.8%;
-      --input: 0 0% 89.8%;
-      --ring: 0 0% 3.9%;
-
-      --radius: 0.5rem;
-    }
-
-    .dark {
-      --background: 210 11.1% 3.53%;
-      --foreground: 0 0% 98%;
-
-      --card: 210 11.1% 3.53%;
-      --card-foreground: 0 0% 98%;
-
-      --popover: 210 11.1% 3.53%;
-      --popover-foreground: 0 0% 98%;
-
-      --primary: 0 0% 98%;
-      --primary-foreground: 0 0% 9%;
-
-      --secondary: 0 0% 14.9%;
-      --secondary-foreground: 0 0% 98%;
-
-      --muted: 0 0% 14.9%;
-      --muted-foreground: 0 0% 63.9%;
-
-      --accent: 0 0% 14.9%;
-      --accent-foreground: 0 0% 98%;
-
-      --destructive: 0 62.8% 30.6%;
-      --destructive-foreground: 0 0% 98%;
-
-      --border: 0 0% 14.9%;
-      --input: 0 0% 14.9%;
-      --ring: 0 0% 83.1%;
-    }
-  .theme {
-        --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
-        --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-        --animate-shine: shine var(--duration) infinite linear;
-    }
+    --background: var(--ink);
+    --foreground: var(--bone);
+    --card: 240 5% 6%;
+    --card-foreground: var(--bone);
+    --popover: 240 5% 6%;
+    --popover-foreground: var(--bone);
+    --primary: var(--bone);
+    --primary-foreground: var(--ink);
+    --secondary: 240 4% 12%;
+    --secondary-foreground: var(--bone);
+    --muted: 240 4% 12%;
+    --muted-foreground: 40 5% 55%;
+    --accent: 240 4% 12%;
+    --accent-foreground: var(--bone);
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 10% 90% / 0.1;
+    --input: 40 10% 90% / 0.14;
+    --ring: var(--hot);
+    --radius: 0.25rem;
   }
 
-  @layer base {
-    * {
-      @apply border-border;
-    }
-    body {
-      @apply bg-background text-foreground;
-    }
+  * {
+    @apply border-border;
   }
 
-  h3 code {
-    @apply !text-lg md:!text-xl;
+  html {
+    color-scheme: dark;
   }
 
-  pre {
-    @apply !px-0 rounded-lg overflow-x-auto py-4
+  html,
+  body {
+    overflow-x: clip;
   }
 
-  pre [data-line] {
-    @apply px-4
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
   }
 
-  code {
-    @apply text-sm md:text-base !leading-loose;
+  ::selection {
+    background: hsl(var(--hot));
+    color: hsl(var(--ink));
   }
 
-  pre > code {
-    counter-reset: line;
+  :focus-visible {
+    outline: 1px solid hsl(var(--hot));
+    outline-offset: 3px;
   }
+}
 
-  code[data-theme*=" "],
-  code[data-theme*=" "] span {
-    color: var(--shiki-light);
-    background-color: var(--shiki-light-bg);
-  }
+/* Scanline + vignette over the WebGL layer, under the content. */
+.crt {
+  background:
+    radial-gradient(ellipse at center, transparent 55%, hsl(var(--ink) / 0.85) 100%),
+    repeating-linear-gradient(to bottom, transparent 0 2px, hsl(0 0% 0% / 0.18) 2px 3px);
+}
 
-  @media (prefers-color-scheme: dark) {
-    code[data-theme*=" "],
-    code[data-theme*=" "] span {
-      color: var(--shiki-dark);
-      background-color: var(--shiki-dark-bg);
-    }
-  }
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: hsl(var(--hot));
+  animation: blink 1s steps(1) infinite;
+}
 
-  code[data-line-numbers] {
-    counter-reset: line;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .caret::after { animation: none; }
+}
 
-  code[data-line-numbers] > [data-line]::before {
-    counter-increment: line;
-    content: counter(line);
-    @apply inline-block w-4 mr-4 text-right text-gray-500;
-  }
-
-  code {
-    counter-reset: line;
-  }
-
-  code > [data-line]::before {
+/* ——— Blog / MDX code blocks ——— */
+pre {
+  @apply !px-0 rounded-lg overflow-x-auto py-4;
+}
+pre [data-line] {
+  @apply px-4;
+}
+code {
+  @apply text-sm md:text-base !leading-loose;
+}
+code[data-theme*=" "],
+code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+pre > code {
+  counter-reset: line;
+}
+code > [data-line]::before {
   counter-increment: line;
   content: counter(line);
-
-  /* Other styling */
   display: inline-block;
   width: 1rem;
   margin-right: 2rem;
   text-align: right;
   color: gray;
-}
-
-code[data-line-numbers-max-digits="2"] > [data-line]::before {
-  width: 2rem;
-}
-
-code[data-line-numbers-max-digits="3"] > [data-line]::before {
-  width: 3rem;
-}
-
-/* Magic UI Animated Theme Toggler CSS */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-@theme inline {
-  @keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-        }
-    }
-  @keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-        }
-  15%, 35% {
-    transform: translateZ(0) rotate(90deg);
-        }
-  65%, 85% {
-    transform: translateZ(0) rotate(270deg);
-        }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-        }
-    }
-  @keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-        }
-    }
-  @keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-        }
-  15%, 35% {
-    transform: translateZ(0) rotate(90deg);
-        }
-  65%, 85% {
-    transform: translateZ(0) rotate(270deg);
-        }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-        }
-    }
-  @keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-        }
-    }
-  @keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-        }
-  15%, 35% {
-    transform: translateZ(0) rotate(90deg);
-        }
-  65%, 85% {
-    transform: translateZ(0) rotate(270deg);
-        }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-        }
-    }
-  @keyframes shine {
-  0% {
-    background-position: 0% 0%;
-        }
-  50% {
-    background-position: 100% 100%;
-        }
-  to {
-    background-position: 0% 0%;
-        }
-    }
 }
