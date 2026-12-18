@@ -29,6 +29,13 @@
     --input: 40 10% 90% / 0.14;
     --ring: var(--hot);
     --radius: 0.25rem;
+
+    /* tokens the blog and case-study pages use */
+    --signal: var(--hot);
+    --field: 240 5% 7%;
+    --field-foreground: var(--bone);
+    --rule: 40 10% 90% / 0.1;
+    --edge: 40 10% 90% / 0.16;
   }
 
   * {

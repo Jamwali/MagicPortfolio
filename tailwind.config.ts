@@ -62,6 +62,11 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        field: {
+          DEFAULT: "hsl(var(--field))",
+          foreground: "hsl(var(--field-foreground))",
+        },
+        signal: "hsl(var(--signal))",
       },
       borderRadius: {
         lg: "var(--radius)",

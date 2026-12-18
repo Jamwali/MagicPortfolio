@@ -2,6 +2,10 @@
 
 import { DATA } from "@/data/resume";
 import { Label, Reveal, SectionHead } from "./chrome";
+import Link from "next/link";
+
+// featured project → its long-form page in src/data/case-studies.ts
+const CASE_STUDY: Record<string, string> = { nexderm: "nexderm", rag: "local-rag-chatbot" };
 
 export function Projects() {
   return (
@@ -25,7 +29,12 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
-                <div className="mt-8 font-mono text-[11px] uppercase tracking-[0.16em]">
+                <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+                  {CASE_STUDY[p.slug] && (
+                    <Link href={`/projects/${CASE_STUDY[p.slug]}`} className="text-bone hover:text-hot">
+                      Case study →
+                    </Link>
+                  )}
                   {p.href ? (
                     <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-hot hover:underline">
                       Source on GitHub ↗
